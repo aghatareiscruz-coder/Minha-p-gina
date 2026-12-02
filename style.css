@@ -1,163 +1,195 @@
-/* =========================================
-1. VARIÁVEIS E RESET
+:/* =========================================
+   1. VARIÁVEIS DE CORES (CLARO E ESCURO)
    ========================================= */
-   :root {
-    --cor-primaria: #183C63;
-    --cor-secundaria: #3782d2;
-    --cor-fundo: #f4f4f4;
-    --cor-card: #ffffff;
-    --cor-texto: #151428;
-    --cor-destaque: #aa04aa;
-    --cor-botao: #f9f9f9;
-  }
-  
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--cor-fundo);
-    color: var(--cor-texto);
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-  
-  /* =========================================
-  2. CABEÇALHO E CONTEÚDO PRINCIPAL
-     ========================================= */
-  header {
-    background-color: var(--cor-primaria);
-    color: #ffffff;
-    text-align: center;
-    padding: 24px 16px;
-    margin-bottom: 20px;
-  }
-  
-  header h1 {
-    margin-bottom: 8px;
-  }
-  
-  main {
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    flex: 1;
-  }
-  
-  /* =========================================
-  3. CARDS DE POSTAGEM
-     ========================================= */
+:root {
+  --cor-primaria: #183C63;
+  --cor-secundaria: #3782d2;
+  --cor-fundo: #f4f4f4;
+  --cor-card: #ffffff;
+  --cor-texto: #151428;
+  --cor-texto-suave: #666666;
+  --cor-destaque: #aa04aa;
+  --cor-botao: #f9f9f9;
+  --cor-botao-hover: #e2e2e2;
+  --cor-borda: #cccccc;
+}
+
+/* Cores aplicadas quando o Modo Escuro está ativo */
+body.dark-mode {
+  --cor-primaria: #2c6cb0;       /* Azul mais claro para dar leitura no escuro */
+  --cor-secundaria: #4da3ff;
+  --cor-fundo: #121212;          /* Fundo da página bem escuro */
+  --cor-card: #1e1e24;           /* Fundo dos cards levemente mais claro que a página */
+  --cor-texto: #f4f4f9;          /* Texto principal claro */
+  --cor-texto-suave: #aaaaaa;    /* Texto da fonte mais suave */
+  --cor-destaque: #e056fd;       /* Roxo mais brilhante para contraste */
+  --cor-botao: #2a2a32;          /* Botões escuros */
+  --cor-botao-hover: #3a3a45;
+  --cor-borda: #444444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   2. CABEÇALHO E CONTEÚDO PRINCIPAL
+   ========================================= */
+header {
+  background-color: #183C63; /* Mantém o azul escuro tradicional no topo */
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  margin-bottom: 8px;
+}
+
+/* Estilo exclusivo para o botão de trocar tema no cabeçalho */
+#botao-tema {
+  margin-top: 12px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-weight: bold;
+}
+
+#botao-tema:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+main {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  flex: 1;
+}
+
+/* =========================================
+   3. CARDS DE POSTAGEM
+   ========================================= */
+article {
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-primaria);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  flex: 1 1 300px;
+  max-width: 500px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+article img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.conteudo-artigo {
+  flex: 1;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: var(--cor-primaria);
+}
+
+.artigo-autor {
+  font-weight: bold;
+  color: var(--cor-destaque);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.texto {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.artigo-fonte {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   4. BOTÕES DE INTERAÇÃO
+   ========================================= */
+.botoes-interacao {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background-color: var(--cor-botao);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--cor-botao-hover);
+}
+
+button.curtido {
+  background-color: var(--cor-secundaria);
+  color: #ffffff;
+  border-color: var(--cor-primaria);
+}
+
+/* =========================================
+   5. RODAPÉ E RESPONSIVIDADE
+   ========================================= */
+footer {
+  background-color: #183C63;
+  color: #ffffff;
+  text-align: center;
+  padding: 16px;
+  margin-top: 32px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
   article {
-    background-color: var(--cor-card);
-    border: 1px solid var(--cor-primaria);
-    border-radius: 8px;
-    padding: 16px;
-    display: flex;
-    gap: 16px;
-    flex: 1 1 300px;
-    max-width: 500px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
-  
-  article img {
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    border-radius: 8px;
-  }
-  
-  .conteudo-artigo {
-    flex: 1;
-  }
-  
-  h2 {
-    font-size: 1.2rem;
-    margin-bottom: 6px;
-    color: var(--cor-primaria);
-  }
-  
-  .artigo-autor {
-    font-weight: bold;
-    color: var(--cor-destaque);
-    font-size: 0.9rem;
-    margin-bottom: 8px;
-  }
-  
-  .texto {
-    font-size: 0.95rem;
-    margin-bottom: 12px;
-  }
-  
-  .artigo-fonte {
-    font-size: 0.8rem;
-    color: #666;
-    margin-bottom: 10px;
-  }
-  
-  /* =========================================
-  4. BOTÕES DE INTERAÇÃO
-     ========================================= */
-  .botoes-interacao {
-    display: flex;
-    gap: 8px;
-  }
-  
-  button {
-    background-color: var(--cor-botao);
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 6px 12px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  
-  button:hover {
-    background-color: #e2e2e2;
-  }
-  
-  button.curtido {
-    background-color: var(--cor-secundaria);
-    color: #ffffff;
-    border-color: var(--cor-primaria);
-  }
-  
-  /* =========================================
-  5. RODAPÉ E RESPONSIVIDADE
-     ========================================= */
-  footer {
-    background-color: var(--cor-primaria);
-    color: #ffffff;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    padding: 16px;
-    margin-top: 32px;
-    font-size: 0.9rem;
   }
-  
-  @media (max-width: 480px) {
-    article {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-  
-    article img {
-      width: 100%;
-      height: 180px;
-    }
-  
-    .botoes-interacao {
-      justify-content: center;
-    }
+
+  article img {
+    width: 100%;
+    height: 180px;
   }
- 
+
+  .botoes-interacao {
+    justify-content: center;
+  }
+}
